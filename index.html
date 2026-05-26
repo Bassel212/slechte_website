@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <!-- Fix: the page was locked to 1200px wide, so it overflowed on phones. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <title>Welkom pagina</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="startDingen()">
+    <div id="top" class="container rood" style="background:#fbff00; color:#fff;">
+        <div class="ding groot">PowerZone Gym</div>
+        <div class="nav">
+            <button onclick="window.location='#home'">Home</button>
+            <button onclick="window.location='#over'">Over ons</button>
+            <button onclick="window.location='#prijzen'">Prijzen</button>
+            <button onclick="window.location='#rooster'">Rooster</button>
+            <button onclick="window.location='#contact'">Contact</button>
+        </div>
+    </div>
+
+    <div id="home" class="hero box1">
+        <!-- Fix: images had no alt text, which hurts accessibility and screen readers. -->
+        <img class="plaatje" src="https://picsum.photos/2400/1200?random=12" alt="Sporters in de fitnessruimte">
+        <img class="kleinPlaatje" src="https://picsum.photos/1600/1000?random=88" alt="Trainer in de gym">
+        <div class="heroTekst" id="dubbel">
+            <h1>PowerZone Gym</h1>
+            <h1>Word vandaag sterker dan gisteren</h1>
+            <p style="font-size:25px; color:#ff00ff;">Train hard, lach veel en koop snel een abonnement.</p>
+            <a href="#" onclick="toonMelding()">klik hier</a>
+        </div>
+    </div>
+
+    <div id="over" class="container2">
+        <div class="box1" id="dubbel">
+            <h1>Over ons</h1>
+            <p>PowerZone Gym is een gezellige sportschool in de buurt met apparaten, lessen, trainers en muziek. Wij helpen iedereen die wil sporten. Bij ons kan bijna alles en we hebben veel dingen. Onze sportschool is goed en leuk.</p>
+            <p>Wij bestaan al een tijdje en mensen vinden ons vaak fijn. Kom langs en kijk rond. Meer informatie staat ergens op deze pagina.</p>
+            <img src="https://picsum.photos/1800/1100?random=33" class="foto" alt="Binnenkant van PowerZone Gym">
+        </div>
+        <div class="side" onclick="alert('Openingstijden: soms open')">
+            <h1>Open</h1>
+            <p>Ma t/m vr 07:00 - 23:00</p>
+            <p>Za en zo 09:00 - 18:00</p>
+        </div>
+    </div>
+
+    <div id="prijzen" class="prijzen">
+        <h1>Abonnementen</h1>
+        <div class="plan rood">
+            <h2>Basic</h2>
+            <p class="euro">19,95</p>
+            <p>Fitness overdag</p>
+            <a onclick="kopen('Basic')">Neem deze</a>
+        </div>
+        <div class="plan blauw">
+            <h2>Plus</h2>
+            <p class="euro">29,95</p>
+            <p>Fitness en lessen</p>
+            <a onclick="kopen('Plus')">klik hier</a>
+        </div>
+        <div class="plan groen">
+            <h2>Ultra Max Fit Alles</h2>
+            <p class="euro">44,95</p>
+            <p>Alles onbeperkt en soms gratis shake</p>
+            <a onclick="kopen('Ultra')">Bestel</a>
+        </div>
+    </div>
+
+    <div id="rooster" class="rooster">
+        <h1>Lesrooster</h1>
+        <div class="rij kop"><span>Dag</span><span>Tijd</span><span>Les</span><span>Trainer</span></div>
+        <div class="rij"><span>Maandag</span><span>19:00</span><span>Spinning</span><span>Rico</span></div>
+        <div class="rij"><span>Dinsdag</span><span>18:30</span><span>BodyPump</span><span>Sara</span></div>
+        <div class="rij"><span>Woensdag</span><span>20:00</span><span>Yoga Power</span><span>Kim</span></div>
+        <div class="rij"><span>Donderdag</span><span>17:00</span><span>Boksen</span><span>Mo</span></div>
+        <div class="rij"><span>Vrijdag</span><span>18:00</span><span>HIIT</span><span>Jens</span></div>
+    </div>
+
+    <div class="trainers">
+        <h1>Onze trainers</h1>
+        <div class="trainer">
+            <img src="https://picsum.photos/900/900?random=51" alt="Trainer Rico">
+            <h2>Rico</h2>
+            <p>Spinning en kracht.</p>
+            <button onclick="meer(1)">?</button>
+        </div>
+        <div class="trainer">
+            <img src="https://picsum.photos/900/900?random=52" alt="Trainer Sara">
+            <h2>Sara</h2>
+            <p>Groepslessen en schema's.</p>
+            <!-- Fix: this button was empty, so users saw an unlabeled control. -->
+            <button onclick="meer(2)">Info</button>
+        </div>
+        <div class="trainer">
+            <img src="https://picsum.photos/900/900?random=53" alt="Trainer Mo">
+            <h2>Mo</h2>
+            <p>Boksen en conditie.</p>
+            <button onclick="meer(3)">Info</button>
+        </div>
+    </div>
+
+    <div id="contact" class="contactDing">
+        <h1>Contact</h1>
+        <p>Wil je lid worden of iets vragen? Vul snel alles in.</p>
+        <form id="form" onsubmit="return checkFormulier()">
+            <!-- Fix: clearer labels make the form easier to understand and validate. -->
+            Naam
+            <input id="naam" type="text" placeholder="Naam">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="email">
+            <!-- Fix: the second email field reused id="email"; ids must be unique. -->
+            <label for="emailBevestiging">Herhaal email</label>
+            <input id="emailBevestiging" type="email" placeholder="herhaal email">
+            <span>Bericht</span>
+            <textarea id="bericht"></textarea>
+            <select id="keuze" aria-label="onbelangrijk">
+                <option>Ik wil sporten</option>
+                <option>Ik wil korting</option>
+                <option>Anders</option>
+            </select>
+            <div id="fout" class="fout"></div>
+            <!-- Fix: javascript: links are brittle; a real button is more reliable. -->
+            <button type="button" class="send" onclick="checkFormulier()">Verstuur</button>
+            <button type="submit">OK</button>
+        </form>
+    </div>
+
+    <div class="footer">
+        <h1>PowerZone Gym</h1>
+        <p>Adres: Straatweg 12, Ergens</p>
+        <p>Telefoon: 0612345678</p>
+        <p><a href="#top">klik hier</a> | <a href="#" onclick="alert('privacy komt later')">privacy</a></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
